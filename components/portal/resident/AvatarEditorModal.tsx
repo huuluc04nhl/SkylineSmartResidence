@@ -434,7 +434,7 @@ export default function AvatarEditorModal({
                   <span>{cameraError}</span>
                 </div>
               ) : (
-                <div className="relative w-72 h-72 rounded-full overflow-hidden border-4 border-[#C5A880] shadow-2xl bg-black">
+                <div data-keep-dark="true" className="relative w-72 h-72 rounded-full overflow-hidden border-4 border-[#C5A880] shadow-2xl bg-black">
                   <video
                     ref={videoRef}
                     autoPlay

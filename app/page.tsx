@@ -33,7 +33,7 @@ export default function HomePage() {
   };
 
   return (
-    <div key={language} className="min-h-screen bg-[#0A0E17] flex flex-col justify-between">
+    <div key={language} className="min-h-screen bg-[#F6F8FA] dark:bg-[#0A0E17] flex flex-col justify-between transition-colors duration-300">
       {/* Navigation */}
       <HeaderNav onOpenLogin={handleOpenLogin} />
 

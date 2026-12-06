@@ -387,6 +387,7 @@ export default function ApartmentModel3DViewer({
       {/* ------------------------------------------------------------- */}
       <div 
         ref={containerRef}
+        data-keep-dark="true"
         className="relative w-full h-[380px] sm:h-[460px] md:h-[500px] bg-[#05070A] overflow-hidden flex items-center justify-center"
       >
         {/* Lưới Nền Kiến Trúc */}

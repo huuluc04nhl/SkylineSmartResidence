@@ -1115,7 +1115,7 @@ export default function AdminVisitorControl() {
               {/* MODE 1: LIVE CAMERA SCANNER */}
               {scanMode === 'CAMERA' && (
                 <div className="space-y-3">
-                  <div className="relative w-full h-64 bg-[#090D12] border-2 border-dashed border-[#2D3748] rounded-none overflow-hidden flex items-center justify-center shadow-inner">
+                  <div data-keep-dark="true" className="relative w-full h-64 bg-[#090D12] border-2 border-dashed border-[#2D3748] rounded-none overflow-hidden flex items-center justify-center shadow-inner">
                     {isCameraActive ? (
                       <>
                         <video

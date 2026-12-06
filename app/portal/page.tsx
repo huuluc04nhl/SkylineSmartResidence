@@ -20,6 +20,7 @@ import {
 } from 'lucide-react';
 import { useAuth } from '@/lib/authContext';
 import { useLanguage } from '@/lib/languageContext';
+import { useTheme } from '@/lib/themeContext';
 import { UserRole } from '@/lib/dataStore';
 
 // Shell & Nav
@@ -60,6 +61,8 @@ function PortalContent() {
   const searchParams = useSearchParams();
   const { currentUser, isLoading, login, logout } = useAuth();
   const { language, t } = useLanguage();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   const [activeModule, setActiveModuleState] = useState<string>(() => {
     if (typeof window !== 'undefined') {
@@ -154,10 +157,12 @@ function PortalContent() {
   // 1. Loading State
   if (isLoading) {
     return (
-      <div className="min-h-screen bg-[#0A0E14] flex items-center justify-center text-white">
+      <div className={`min-h-screen flex items-center justify-center transition-colors ${
+        isDark ? 'bg-[#0A0E14] text-white' : 'bg-[#F6F8FA] text-gray-900'
+      }`}>
         <div className="text-center space-y-3">
           <RefreshCw className="w-8 h-8 text-[#C5A880] animate-spin mx-auto" />
-          <div className="font-serif text-lg tracking-wider text-[#C5A880]">
+          <div className={`font-serif text-lg tracking-wider ${isDark ? 'text-[#C5A880]' : 'text-[#8E6D3F]'}`}>
             {t('Đang Đồng Bộ Dữ Liệu Căn Hộ...')}
           </div>
         </div>
@@ -168,27 +173,37 @@ function PortalContent() {
   // 2. Unauthenticated State
   if (!currentUser) {
     return (
-      <div className="min-h-screen bg-[#0A0E14] flex items-center justify-center p-4 text-white">
-        <div className="max-w-md w-full p-8 bg-[#121820] border border-[#C5A880] shadow-2xl text-center space-y-6">
-          <div className="w-14 h-14 bg-[#161B22] border border-[#C5A880] flex items-center justify-center mx-auto text-[#C5A880]">
+      <div className={`min-h-screen flex items-center justify-center p-4 transition-colors ${
+        isDark ? 'bg-[#0A0E14] text-white' : 'bg-[#F6F8FA] text-gray-900'
+      }`}>
+        <div className={`max-w-md w-full p-8 border border-[#C5A880] shadow-2xl text-center space-y-6 ${
+          isDark ? 'bg-[#121820]' : 'bg-white'
+        }`}>
+          <div className={`w-14 h-14 border border-[#C5A880] flex items-center justify-center mx-auto ${
+            isDark ? 'bg-[#161B22] text-[#C5A880]' : 'bg-[#FBF8F3] text-[#8E6D3F]'
+          }`}>
             <Lock className="w-7 h-7" />
           </div>
           <div className="space-y-2">
             <h2 className="font-serif text-2xl font-bold">{t('Yêu Cầu Đăng Nhập')}</h2>
-            <p className="text-xs text-gray-400">
+            <p className={`text-xs ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
               {t('Vui lòng đăng nhập tài khoản Cư Dân hoặc Ban Quản Lý để truy cập hệ thống SKYLINE.')}
             </p>
           </div>
           <div className="space-y-3 pt-2">
             <button
               onClick={() => setIsLoginModalOpen(true)}
-              className="w-full py-3 bg-[#C5A880] hover:bg-white text-[#0D1117] font-bold text-xs uppercase tracking-wider transition-colors shadow-lg"
+              className={`w-full py-3 bg-[#C5A880] font-bold text-xs uppercase tracking-wider transition-colors shadow-lg ${
+                isDark ? 'hover:bg-white text-[#0D1117]' : 'hover:bg-[#0D1117] text-[#0D1117] hover:text-white'
+              }`}
             >
               {t('Đăng Nhập Tài Khoản (Email / SĐT)')}
             </button>
             <button
               onClick={() => router.push('/')}
-              className="w-full py-2 text-gray-400 hover:text-white text-xs flex items-center justify-center gap-1"
+              className={`w-full py-2 text-xs flex items-center justify-center gap-1 ${
+                isDark ? 'text-gray-400 hover:text-white' : 'text-gray-600 hover:text-gray-900'
+              }`}
             >
               <ArrowLeft className="w-3.5 h-3.5" /> {t('Quay Lại Trang Chủ')}
             </button>
@@ -226,7 +241,9 @@ function PortalContent() {
   };
 
   return (
-    <div key={language} className="min-h-screen w-full bg-[#0A0E14] flex flex-col select-none overflow-x-hidden">
+    <div key={language} className={`portal-theme-scope min-h-screen w-full flex flex-col select-none overflow-x-hidden transition-colors duration-300 ${
+      isDark ? 'bg-[#0A0E14]' : 'bg-[#F6F8FA]'
+    }`}>
       {/* Topbar Header (Fixed Top) */}
       <Topbar
         currentUser={currentUser}
@@ -255,7 +272,9 @@ function PortalContent() {
         {/* Right Main Content Viewport with Dynamic Margin for Fixed Sidebar */}
         <main
           key={`${language}-${activeModule}`}
-          className={`flex-1 min-w-0 p-3 sm:p-5 lg:p-8 pb-24 md:pb-8 overflow-y-auto overflow-x-hidden bg-[#0A0E14] text-white transition-all duration-300 ease-in-out ${
+          className={`flex-1 min-w-0 p-3 sm:p-5 lg:p-8 pb-24 md:pb-8 overflow-y-auto overflow-x-hidden transition-all duration-300 ease-in-out ${
+            isDark ? 'bg-[#0A0E14] text-white' : 'bg-[#F6F8FA] text-slate-900'
+          } ${
             isSidebarCollapsed ? 'md:ml-20' : 'md:ml-64'
           }`}
         >
@@ -368,14 +387,20 @@ function PortalContent() {
       {(currentUser.role === 'OWNER' || currentUser.role === 'TENANT') && (
         <nav 
           aria-label="Mobile Navigation"
-          className="md:hidden fixed bottom-0 left-0 right-0 z-40 bg-[#0E131B]/95 border-t border-[#C5A880]/30 backdrop-blur-xl px-2 py-1 flex items-center justify-around shadow-[0_-8px_25px_rgba(0,0,0,0.85)] select-none"
+          className={`md:hidden fixed bottom-0 left-0 right-0 z-40 border-t border-[#C5A880]/30 backdrop-blur-xl px-2 py-1 flex items-center justify-around select-none transition-colors ${
+            isDark
+              ? 'bg-[#0E131B]/95 shadow-[0_-8px_25px_rgba(0,0,0,0.85)]'
+              : 'bg-white/95 shadow-[0_-6px_20px_rgba(15,23,42,0.12)]'
+          }`}
         >
           {/* Tab 1: Trang chủ */}
           <button
             type="button"
             onClick={() => handleSelectModule('resident-home')}
             className={`flex flex-col items-center justify-center py-1 px-2 transition-all active:scale-95 ${
-              activeModule === 'resident-home' ? 'text-[#C5A880]' : 'text-gray-400 hover:text-white'
+              activeModule === 'resident-home'
+                ? isDark ? 'text-[#C5A880]' : 'text-[#8E6D3F]'
+                : isDark ? 'text-gray-400 hover:text-white' : 'text-gray-500 hover:text-gray-900'
             }`}
           >
             <Home className="w-5 h-5 mb-0.5" />
@@ -387,7 +412,9 @@ function PortalContent() {
             type="button"
             onClick={() => handleSelectModule('resident-facilities')}
             className={`flex flex-col items-center justify-center py-1 px-2 transition-all active:scale-95 ${
-              activeModule === 'resident-facilities' ? 'text-[#C5A880]' : 'text-gray-400 hover:text-white'
+              activeModule === 'resident-facilities'
+                ? isDark ? 'text-[#C5A880]' : 'text-[#8E6D3F]'
+                : isDark ? 'text-gray-400 hover:text-white' : 'text-gray-500 hover:text-gray-900'
             }`}
           >
             <KeyRound className="w-5 h-5 mb-0.5" />
@@ -400,10 +427,12 @@ function PortalContent() {
             onClick={() => setIsVisitorModalOpen(true)}
             className="flex flex-col items-center justify-center -mt-5 group active:scale-90 transition-transform"
           >
-            <div className="w-12 h-12 bg-[#C5A880] group-hover:bg-white text-[#0D1117] flex items-center justify-center shadow-xl shadow-[#C5A880]/30 border-2 border-[#0A0E14] transition-all">
+            <div className={`w-12 h-12 bg-[#C5A880] group-hover:bg-white text-[#0D1117] flex items-center justify-center shadow-xl shadow-[#C5A880]/30 border-2 transition-all ${
+              isDark ? 'border-[#0A0E14]' : 'border-white'
+            }`}>
               <QrCode className="w-6 h-6 text-[#0D1117]" />
             </div>
-            <span className="text-[9.5px] font-bold text-[#C5A880] mt-0.5 leading-tight">{t('Mã QR')}</span>
+            <span className={`text-[9.5px] font-bold mt-0.5 leading-tight ${isDark ? 'text-[#C5A880]' : 'text-[#8E6D3F]'}`}>{t('Mã QR')}</span>
           </button>
 
           {/* Tab 4: Hóa Đơn (Chủ Hộ) hoặc Báo Hỏng (Người Nhà) */}
@@ -411,7 +440,9 @@ function PortalContent() {
             type="button"
             onClick={() => handleSelectModule(currentUser.role === 'OWNER' ? 'resident-finance' : 'resident-tickets')}
             className={`flex flex-col items-center justify-center py-1 px-2 transition-all active:scale-95 ${
-              (activeModule === 'resident-finance' || activeModule === 'resident-tickets') ? 'text-[#C5A880]' : 'text-gray-400 hover:text-white'
+              (activeModule === 'resident-finance' || activeModule === 'resident-tickets')
+                ? isDark ? 'text-[#C5A880]' : 'text-[#8E6D3F]'
+                : isDark ? 'text-gray-400 hover:text-white' : 'text-gray-500 hover:text-gray-900'
             }`}
           >
             {currentUser.role === 'OWNER' ? (
@@ -432,7 +463,9 @@ function PortalContent() {
             type="button"
             onClick={() => setIsAllServicesOpen(true)}
             className={`flex flex-col items-center justify-center py-1 px-2 transition-all active:scale-95 ${
-              isAllServicesOpen ? 'text-[#C5A880]' : 'text-gray-400 hover:text-white'
+              isAllServicesOpen
+                ? isDark ? 'text-[#C5A880]' : 'text-[#8E6D3F]'
+                : isDark ? 'text-gray-400 hover:text-white' : 'text-gray-500 hover:text-gray-900'
             }`}
           >
             <SlidersHorizontal className="w-5 h-5 mb-0.5" />
@@ -476,10 +509,10 @@ export default function PortalPage() {
   const { t } = useLanguage();
   return (
     <Suspense fallback={
-      <div className="min-h-screen bg-[#0A0E14] flex items-center justify-center text-white">
+      <div className="min-h-screen bg-[#F6F8FA] text-gray-900 dark:bg-[#0A0E14] dark:text-white flex items-center justify-center transition-colors">
         <div className="text-center space-y-3">
           <RefreshCw className="w-8 h-8 text-[#C5A880] animate-spin mx-auto" />
-          <div className="font-serif text-lg tracking-wider text-[#C5A880]">
+          <div className="font-serif text-lg tracking-wider text-[#8E6D3F] dark:text-[#C5A880]">
             {t('Đang Đồng Bộ Dữ Liệu...')}
           </div>
         </div>

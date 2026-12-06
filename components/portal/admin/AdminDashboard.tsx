@@ -450,7 +450,7 @@ export default function AdminDashboard() {
           </div>
 
           {/* SƠ ĐỒ BẢN ĐỒ MẶT BẰNG */}
-          <div className="relative h-[250px] bg-[#070A0F] border border-[#222B35] flex items-center justify-center overflow-hidden">
+          <div data-keep-dark="true" className="relative h-[250px] bg-[#070A0F] border border-[#222B35] flex items-center justify-center overflow-hidden">
             <div 
               className="absolute inset-0 opacity-15 pointer-events-none"
               style={{
@@ -559,7 +559,7 @@ export default function AdminDashboard() {
             </div>
 
             {/* Live Camera Frame */}
-            <div className="relative border border-red-500/40 h-36 overflow-hidden shadow-lg bg-black">
+            <div data-keep-dark="true" className="relative border border-red-500/40 h-36 overflow-hidden shadow-lg bg-black">
               <img
                 src={activeThreat.snapshot}
                 alt={activeThreat.title}

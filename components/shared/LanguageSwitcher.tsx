@@ -3,6 +3,7 @@
 import React from 'react';
 import { usePathname } from 'next/navigation';
 import { useLanguage } from '@/lib/languageContext';
+import { useTheme } from '@/lib/themeContext';
 
 interface LanguageSwitcherProps {
   className?: string;
@@ -53,6 +54,8 @@ export default function LanguageSwitcher({
 }: LanguageSwitcherProps) {
   const pathname = usePathname();
   const { language, setLanguage, isMounted } = useLanguage();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   if (!isMounted) return null;
   if (variant === 'floating' && pathname?.startsWith('/portal')) return null;
@@ -61,7 +64,11 @@ export default function LanguageSwitcher({
     return (
       <aside 
         aria-label="Language selector"
-        className={`fixed bottom-5 left-5 sm:bottom-6 sm:left-6 z-40 flex items-center gap-1.5 p-1.5 bg-[#0E131B]/95 backdrop-blur-xl border border-[#C5A880]/40 shadow-[0_10px_35px_rgba(0,0,0,0.85),0_0_15px_rgba(197,168,128,0.15)] rounded-none transition-all duration-300 hover:border-[#C5A880] ${className}`}
+        className={`fixed bottom-5 left-5 sm:bottom-6 sm:left-6 z-40 flex items-center gap-1.5 p-1.5 backdrop-blur-xl border rounded-none transition-all duration-300 hover:border-[#C5A880] ${
+          isDark
+            ? 'bg-[#0E131B]/95 border-[#C5A880]/40 shadow-[0_10px_35px_rgba(0,0,0,0.85),0_0_15px_rgba(197,168,128,0.15)]'
+            : 'bg-white/95 border-gray-300 shadow-[0_10px_30px_rgba(15,23,42,0.15)]'
+        } ${className}`}
       >
         {/* Tiếng Việt */}
         <button
@@ -69,8 +76,12 @@ export default function LanguageSwitcher({
           onClick={() => setLanguage('vi')}
           className={`p-1.5 sm:p-2 transition-all rounded-none cursor-pointer active:scale-95 flex items-center justify-center ${
             language === 'vi'
-              ? 'bg-[#1C2533] border border-[#C5A880] shadow-[0_0_12px_rgba(197,168,128,0.25)] opacity-100'
-              : 'opacity-50 hover:opacity-100 hover:bg-[#141B24] border border-transparent'
+              ? isDark
+                ? 'bg-[#1C2533] border border-[#C5A880] shadow-[0_0_12px_rgba(197,168,128,0.25)] opacity-100'
+                : 'bg-[#FBF8F3] border border-[#C5A880] shadow-sm opacity-100'
+              : isDark
+              ? 'opacity-50 hover:opacity-100 hover:bg-[#141B24] border border-transparent'
+              : 'opacity-55 hover:opacity-100 hover:bg-gray-100 border border-transparent'
           }`}
           title="Tiếng Việt"
           aria-label="Chuyển sang Tiếng Việt"
@@ -84,8 +95,12 @@ export default function LanguageSwitcher({
           onClick={() => setLanguage('en')}
           className={`p-1.5 sm:p-2 transition-all rounded-none cursor-pointer active:scale-95 flex items-center justify-center ${
             language === 'en'
-              ? 'bg-[#1C2533] border border-[#C5A880] shadow-[0_0_12px_rgba(197,168,128,0.25)] opacity-100'
-              : 'opacity-50 hover:opacity-100 hover:bg-[#141B24] border border-transparent'
+              ? isDark
+                ? 'bg-[#1C2533] border border-[#C5A880] shadow-[0_0_12px_rgba(197,168,128,0.25)] opacity-100'
+                : 'bg-[#FBF8F3] border border-[#C5A880] shadow-sm opacity-100'
+              : isDark
+              ? 'opacity-50 hover:opacity-100 hover:bg-[#141B24] border border-transparent'
+              : 'opacity-55 hover:opacity-100 hover:bg-gray-100 border border-transparent'
           }`}
           title="English"
           aria-label="Switch to English"
@@ -98,14 +113,20 @@ export default function LanguageSwitcher({
 
   // Inline Variant (if needed in footers / settings)
   return (
-    <div className={`inline-flex items-center gap-1 border border-[#2A3441] bg-[#0E131B] p-1 rounded-none shadow-sm ${className}`}>
+    <div className={`inline-flex items-center gap-1 border p-1 rounded-none shadow-sm transition-colors ${
+      isDark ? 'border-[#2A3441] bg-[#0E131B]' : 'border-gray-300 bg-gray-100'
+    } ${className}`}>
       <button
         type="button"
         onClick={() => setLanguage('vi')}
         className={`p-1 sm:p-1.5 transition-all rounded-none cursor-pointer flex items-center justify-center ${
           language === 'vi'
-            ? 'bg-[#1C2533] border border-[#C5A880] shadow-sm opacity-100'
-            : 'opacity-50 hover:opacity-100 hover:bg-[#161D26] border border-transparent'
+            ? isDark
+              ? 'bg-[#1C2533] border border-[#C5A880] shadow-sm opacity-100'
+              : 'bg-white border border-[#C5A880] shadow-sm opacity-100'
+            : isDark
+            ? 'opacity-50 hover:opacity-100 hover:bg-[#161D26] border border-transparent'
+            : 'opacity-60 hover:opacity-100 hover:bg-white/70 border border-transparent'
         }`}
         title="Tiếng Việt"
         aria-label="Tiếng Việt"
@@ -118,8 +139,12 @@ export default function LanguageSwitcher({
         onClick={() => setLanguage('en')}
         className={`p-1 sm:p-1.5 transition-all rounded-none cursor-pointer flex items-center justify-center ${
           language === 'en'
-            ? 'bg-[#1C2533] border border-[#C5A880] shadow-sm opacity-100'
-            : 'opacity-50 hover:opacity-100 hover:bg-[#161D26] border border-transparent'
+            ? isDark
+              ? 'bg-[#1C2533] border border-[#C5A880] shadow-sm opacity-100'
+              : 'bg-white border border-[#C5A880] shadow-sm opacity-100'
+            : isDark
+            ? 'opacity-50 hover:opacity-100 hover:bg-[#161D26] border border-transparent'
+            : 'opacity-60 hover:opacity-100 hover:bg-white/70 border border-transparent'
         }`}
         title="English"
         aria-label="English"

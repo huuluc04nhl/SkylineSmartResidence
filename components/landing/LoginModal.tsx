@@ -34,6 +34,7 @@ import {
 import SkylineLogo from '@/components/shared/SkylineLogo';
 import { useAuth } from '@/lib/authContext';
 import { useLanguage } from '@/lib/languageContext';
+import { useTheme } from '@/lib/themeContext';
 import LanguageSwitcher from '@/components/shared/LanguageSwitcher';
 import { analyzeVideoLighting, LightingAnalysisResult, extractDescriptorFromPixels } from '@/lib/biometricFaceEngine';
 import { cleanPhoneNumber, isValidPhoneNumber, getPhoneValidationError } from '@/lib/validationUtils';
@@ -50,6 +51,8 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
   const router = useRouter();
   const { login, faceLogin } = useAuth();
   const { t, language } = useLanguage();
+  const { theme } = useTheme();
+  const isDark = theme === 'dark';
 
   const [authMethod, setAuthMethod] = useState<AuthMethod>('CREDENTIALS');
   
@@ -547,8 +550,17 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
   if (!isOpen) return null;
 
   return (
-    <div className="fixed inset-0 z-50 flex items-center justify-center p-4 bg-black/85 backdrop-blur-md animate-fadeIn">
-      <div key={language} className="relative w-full max-w-md bg-[#0D1117] border border-[#C5A880]/80 p-5 sm:p-7 shadow-2xl text-white space-y-4 select-none rounded-none max-h-[92vh] overflow-y-auto">
+    <div className={`fixed inset-0 z-50 flex items-center justify-center p-4 backdrop-blur-md animate-fadeIn ${
+      isDark ? 'bg-black/85' : 'bg-slate-900/60'
+    }`}>
+      <div
+        key={language}
+        className={`relative w-full max-w-md border p-5 sm:p-7 shadow-2xl space-y-4 select-none rounded-none max-h-[92vh] overflow-y-auto transition-colors ${
+          isDark
+            ? 'bg-[#0D1117] border-[#C5A880]/80 text-white'
+            : 'bg-white border-gray-300 text-gray-900'
+        }`}
+      >
         
         {/* Language Switcher */}
         <div className="absolute top-4 left-4 z-10">
@@ -561,25 +573,31 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
             stopCamera();
             onClose();
           }}
-          className="absolute top-4 right-4 text-gray-400 hover:text-white p-1 rounded-none hover:bg-[#161B22] transition-colors"
+          className={`absolute top-4 right-4 p-1 rounded-none transition-colors ${
+            isDark
+              ? 'text-gray-400 hover:text-white hover:bg-[#161B22]'
+              : 'text-gray-500 hover:text-gray-900 hover:bg-gray-100'
+          }`}
           title="Đóng cửa sổ"
         >
           <X className="w-5 h-5" />
         </button>
 
         {/* Header Brand */}
-        <div className="text-center space-y-1 border-b border-[#222B35] pb-3">
-          <SkylineLogo variant="stacked" size="md" theme="dark" className="mx-auto" />
-          <h3 className="font-serif text-lg text-white font-bold tracking-wide">
+        <div className={`text-center space-y-1 border-b pb-3 ${isDark ? 'border-[#222B35]' : 'border-gray-200'}`}>
+          <SkylineLogo variant="stacked" size="md" theme={isDark ? 'dark' : 'light'} className="mx-auto" />
+          <h3 className={`font-serif text-lg font-bold tracking-wide ${isDark ? 'text-white' : 'text-gray-900'}`}>
             {t('Cổng SKYLINE Smart Residence')}
           </h3>
-          <p className="text-[11px] text-gray-400 font-light">
+          <p className={`text-[11px] font-light ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
             {t('Cổng đăng nhập hệ thống dành cho Cư Dân & Ban Quản Lý')}
           </p>
         </div>
 
         {/* 3-Tab Selector: Email / Password | SĐT OTP | FaceID AI */}
-        <div className="grid grid-cols-3 gap-1 bg-[#121820] p-1 border border-[#222B35] rounded-none text-xs">
+        <div className={`grid grid-cols-3 gap-1 p-1 border rounded-none text-xs ${
+          isDark ? 'bg-[#121820] border-[#222B35]' : 'bg-slate-100 border-gray-200'
+        }`}>
           <button
             type="button"
             onClick={() => { 
@@ -591,7 +609,9 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
             className={`py-2 px-1 text-center font-medium transition-all rounded-none flex flex-col items-center justify-center gap-1 min-w-0 ${
               authMethod === 'CREDENTIALS'
                 ? 'bg-[#C5A880] text-[#0D1117] font-bold shadow'
-                : 'text-gray-400 hover:text-white hover:bg-[#1A2330]'
+                : isDark
+                ? 'text-gray-400 hover:text-white hover:bg-[#1A2330]'
+                : 'text-gray-600 hover:text-gray-900 hover:bg-white'
             }`}
           >
             <Mail className="w-3.5 h-3.5 shrink-0" />
@@ -609,7 +629,9 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
             className={`py-2 px-1 text-center font-medium transition-all rounded-none flex flex-col items-center justify-center gap-1 min-w-0 ${
               authMethod === 'PHONE_OTP'
                 ? 'bg-[#C5A880] text-[#0D1117] font-bold shadow'
-                : 'text-gray-400 hover:text-white hover:bg-[#1A2330]'
+                : isDark
+                ? 'text-gray-400 hover:text-white hover:bg-[#1A2330]'
+                : 'text-gray-600 hover:text-gray-900 hover:bg-white'
             }`}
           >
             <Smartphone className="w-3.5 h-3.5 shrink-0" />
@@ -628,7 +650,9 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
             className={`py-2 px-1 text-center font-medium transition-all rounded-none flex flex-col items-center justify-center gap-1 relative min-w-0 ${
               authMethod === 'FACE_ID'
                 ? 'bg-[#C5A880] text-[#0D1117] font-bold shadow'
-                : 'text-gray-400 hover:text-white hover:bg-[#1A2330]'
+                : isDark
+                ? 'text-gray-400 hover:text-white hover:bg-[#1A2330]'
+                : 'text-gray-600 hover:text-gray-900 hover:bg-white'
             }`}
           >
             <ScanFace className="w-3.5 h-3.5 shrink-0" />
@@ -639,9 +663,13 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
 
         {/* Error Alert */}
         {errorMessage && (
-          <div className="p-3 bg-rose-950/80 border border-rose-500 text-rose-300 text-xs flex items-center justify-between gap-2 rounded-none animate-fadeIn">
+          <div className={`p-3 border text-xs flex items-center justify-between gap-2 rounded-none animate-fadeIn ${
+            isDark
+              ? 'bg-rose-950/80 border-rose-500 text-rose-300'
+              : 'bg-rose-50 border-rose-300 text-rose-800'
+          }`}>
             <div className="flex items-center gap-2">
-              <AlertCircle className="w-4 h-4 flex-shrink-0 text-rose-400" />
+              <AlertCircle className={`w-4 h-4 flex-shrink-0 ${isDark ? 'text-rose-400' : 'text-rose-600'}`} />
               <span>{errorMessage}</span>
             </div>
             {authMethod === 'FACE_ID' && faceScanStatus === 'FAILED' && (
@@ -654,7 +682,11 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
                     startCamera();
                   }
                 }}
-                className="px-2 py-0.5 bg-rose-500/30 hover:bg-rose-500/50 text-rose-200 text-[10px] uppercase font-bold border border-rose-400/40 rounded-none whitespace-nowrap"
+                className={`px-2 py-0.5 text-[10px] uppercase font-bold border rounded-none whitespace-nowrap ${
+                  isDark
+                    ? 'bg-rose-500/30 hover:bg-rose-500/50 text-rose-200 border-rose-400/40'
+                    : 'bg-rose-100 hover:bg-rose-200 text-rose-800 border-rose-300'
+                }`}
               >
                 Thử lại
               </button>
@@ -664,8 +696,12 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
 
         {/* Success Alert */}
         {successMessage && (
-          <div className="p-3 bg-emerald-950/80 border border-emerald-500 text-emerald-300 text-xs flex items-center gap-2 rounded-none animate-fadeIn">
-            <CheckCircle2 className="w-4 h-4 flex-shrink-0 text-emerald-400" />
+          <div className={`p-3 border text-xs flex items-center gap-2 rounded-none animate-fadeIn ${
+            isDark
+              ? 'bg-emerald-950/80 border-emerald-500 text-emerald-300'
+              : 'bg-emerald-50 border-emerald-300 text-emerald-800'
+          }`}>
+            <CheckCircle2 className={`w-4 h-4 flex-shrink-0 ${isDark ? 'text-emerald-400' : 'text-emerald-600'}`} />
             <span className="font-semibold">{successMessage}</span>
           </div>
         )}
@@ -676,28 +712,32 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
         {authMethod === 'CREDENTIALS' && (
           <form onSubmit={handleCredentialsLogin} className="space-y-3.5">
             <div className="space-y-1">
-              <label className="text-gray-300 text-[11px] flex items-center justify-between font-medium">
+              <label className={`text-[11px] flex items-center justify-between font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                 <span className="flex items-center gap-1.5">
                   <Mail className="w-3.5 h-3.5 text-[#C5A880]" /> {t('Email / Tài Khoản:')}
                 </span>
-                <span className="text-[10px] text-gray-400 font-mono">{t('Cư dân & Quản lý')}</span>
+                <span className={`text-[10px] font-mono ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>{t('Cư dân & Quản lý')}</span>
               </label>
               <input
                 type="text"
                 value={account}
                 onChange={(e) => setAccount(e.target.value)}
                 placeholder={t('Nhập email tài khoản (VD: huuluc04@gmail.com)...')}
-                className="w-full bg-[#161B22] border border-[#2D3748] p-2.5 text-white text-xs font-mono rounded-none focus:outline-none focus:border-[#C5A880] transition-colors"
+                className={`w-full border p-2.5 text-xs font-mono rounded-none focus:outline-none focus:border-[#C5A880] transition-colors ${
+                  isDark
+                    ? 'bg-[#161B22] border-[#2D3748] text-white placeholder-gray-500'
+                    : 'bg-slate-50 border-gray-300 text-gray-900 placeholder-gray-400'
+                }`}
                 required
               />
             </div>
 
             <div className="space-y-1">
-              <label className="text-gray-300 text-[11px] flex items-center justify-between font-medium">
+              <label className={`text-[11px] flex items-center justify-between font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                 <span className="flex items-center gap-1.5">
                   <Lock className="w-3.5 h-3.5 text-[#C5A880]" /> {t('Mật Khẩu:')}
                 </span>
-                <span className="text-[10px] text-gray-400 font-mono">{t('Bảo mật hệ thống')}</span>
+                <span className={`text-[10px] font-mono ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>{t('Bảo mật hệ thống')}</span>
               </label>
               <div className="relative">
                 <input
@@ -705,13 +745,19 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
                   value={password}
                   onChange={(e) => setPassword(e.target.value)}
                   placeholder={t('Nhập mật khẩu...')}
-                  className="w-full bg-[#161B22] border border-[#2D3748] p-2.5 pr-10 text-white text-xs rounded-none focus:outline-none focus:border-[#C5A880] transition-colors"
+                  className={`w-full border p-2.5 pr-10 text-xs rounded-none focus:outline-none focus:border-[#C5A880] transition-colors ${
+                    isDark
+                      ? 'bg-[#161B22] border-[#2D3748] text-white placeholder-gray-500'
+                      : 'bg-slate-50 border-gray-300 text-gray-900 placeholder-gray-400'
+                  }`}
                   required
                 />
                 <button
                   type="button"
                   onClick={() => setShowPassword(!showPassword)}
-                  className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-400 hover:text-white"
+                  className={`absolute right-3 top-1/2 -translate-y-1/2 ${
+                    isDark ? 'text-gray-400 hover:text-white' : 'text-gray-500 hover:text-gray-900'
+                  }`}
                 >
                   {showPassword ? <EyeOff className="w-4 h-4" /> : <Eye className="w-4 h-4" />}
                 </button>
@@ -723,8 +769,12 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
               disabled={isSubmitting || !account.trim() || !password}
               className={`w-full py-2.5 text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2 rounded-none shadow-lg ${
                 account.trim() && password && !isSubmitting
-                  ? 'bg-[#C5A880] hover:bg-white text-[#0D1117]'
-                  : 'bg-gray-800 text-gray-500 cursor-not-allowed border border-gray-700'
+                  ? isDark
+                    ? 'bg-[#C5A880] hover:bg-white text-[#0D1117]'
+                    : 'bg-[#C5A880] hover:bg-[#0D1117] text-[#0D1117] hover:text-white'
+                  : isDark
+                  ? 'bg-gray-800 text-gray-500 cursor-not-allowed border border-gray-700'
+                  : 'bg-gray-200 text-gray-400 cursor-not-allowed border border-gray-300'
               }`}
             >
               {isSubmitting ? (
@@ -746,11 +796,11 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
         {authMethod === 'PHONE_OTP' && (
           <div className="space-y-3.5">
             <div className="space-y-1">
-              <label className="text-gray-300 flex items-center justify-between text-[11px] font-medium">
+              <label className={`flex items-center justify-between text-[11px] font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                 <span className="flex items-center gap-1.5">
                   <Smartphone className="w-3.5 h-3.5 text-[#C5A880]" /> {t('Số Điện Thoại Cư Dân:')}
                 </span>
-                <span className="text-[10px] text-gray-400 font-mono">{t('Đã đăng ký')}</span>
+                <span className={`text-[10px] font-mono ${isDark ? 'text-gray-400' : 'text-gray-500'}`}>{t('Đã đăng ký')}</span>
               </label>
               <div className="flex gap-2">
                 <input
@@ -759,7 +809,11 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
                   value={phone}
                   onChange={(e) => setPhone(cleanPhoneNumber(e.target.value))}
                   placeholder={t('Nhập số điện thoại 10 số (VD: 0364967082)')}
-                  className="flex-1 bg-[#161B22] border border-[#2D3748] p-2.5 text-white text-xs font-mono rounded-none focus:outline-none focus:border-[#C5A880]"
+                  className={`flex-1 border p-2.5 text-xs font-mono rounded-none focus:outline-none focus:border-[#C5A880] ${
+                    isDark
+                      ? 'bg-[#161B22] border-[#2D3748] text-white placeholder-gray-500'
+                      : 'bg-slate-50 border-gray-300 text-gray-900 placeholder-gray-400'
+                  }`}
                   required
                 />
                 <button
@@ -768,8 +822,12 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
                   disabled={isCounting}
                   className={`px-3 py-2 text-xs font-semibold uppercase tracking-wider rounded-none transition-all flex items-center gap-1.5 whitespace-nowrap ${
                     isCounting
-                      ? 'bg-gray-800 text-gray-500 cursor-not-allowed border border-gray-700'
-                      : 'bg-[#C5A880] text-[#0D1117] hover:bg-white font-bold shadow'
+                      ? isDark
+                        ? 'bg-gray-800 text-gray-500 cursor-not-allowed border border-gray-700'
+                        : 'bg-gray-200 text-gray-500 cursor-not-allowed border border-gray-300'
+                      : isDark
+                      ? 'bg-[#C5A880] text-[#0D1117] hover:bg-white font-bold shadow'
+                      : 'bg-[#C5A880] text-[#0D1117] hover:bg-[#0D1117] hover:text-white font-bold shadow'
                   }`}
                 >
                   {isCounting ? (
@@ -786,8 +844,12 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
 
             {/* OTP Message Simulation */}
             {isOtpSent && (
-              <div className="p-3 bg-[#121E2A] border border-[#C5A880]/70 rounded-none text-xs space-y-1.5 animate-fadeIn">
-                <div className="flex items-center justify-between text-[#C5A880] font-bold">
+              <div className={`p-3 border rounded-none text-xs space-y-1.5 animate-fadeIn ${
+                isDark
+                  ? 'bg-[#121E2A] border-[#C5A880]/70'
+                  : 'bg-[#FBF8F3] border-[#C5A880]'
+              }`}>
+                <div className={`flex items-center justify-between font-bold ${isDark ? 'text-[#C5A880]' : 'text-[#8E6D3F]'}`}>
                   <span className="flex items-center gap-1.5">
                     <Sparkles className="w-3.5 h-3.5" /> {t('Mã OTP gửi tới')} {phone}:
                   </span>
@@ -795,13 +857,15 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
                     {generatedOtp}
                   </span>
                 </div>
-                <div className="text-[11px] text-gray-400">
+                <div className={`text-[11px] ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
                   {t('Mã OTP có hiệu lực trong 60 giây.')}
                 </div>
                 <button
                   type="button"
                   onClick={() => setOtpCode(generatedOtp)}
-                  className="text-[10px] text-[#C5A880] underline hover:text-white font-semibold"
+                  className={`text-[10px] underline font-semibold ${
+                    isDark ? 'text-[#C5A880] hover:text-white' : 'text-[#8E6D3F] hover:text-gray-900'
+                  }`}
                 >
                   {t('Bấm để tự động điền mã')}: {generatedOtp}
                 </button>
@@ -811,7 +875,7 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
             {/* Submit OTP Form */}
             <form onSubmit={handleVerifyOtp} className="space-y-3">
               <div className="space-y-1">
-                <label className="text-gray-300 text-[11px] flex items-center gap-1.5 font-medium">
+                <label className={`text-[11px] flex items-center gap-1.5 font-medium ${isDark ? 'text-gray-300' : 'text-gray-700'}`}>
                   <Lock className="w-3.5 h-3.5 text-[#C5A880]" /> {t('Nhập mã OTP 6 chữ số:')}
                 </label>
                 <input
@@ -820,7 +884,11 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
                   value={otpCode}
                   onChange={(e) => setOtpCode(e.target.value)}
                   placeholder="------"
-                  className="w-full bg-[#161B22] border border-[#2D3748] p-2.5 text-center text-lg font-mono tracking-[0.35em] text-[#C5A880] rounded-none focus:outline-none focus:border-[#C5A880]"
+                  className={`w-full border p-2.5 text-center text-lg font-mono tracking-[0.35em] rounded-none focus:outline-none focus:border-[#C5A880] ${
+                    isDark
+                      ? 'bg-[#161B22] border-[#2D3748] text-[#C5A880]'
+                      : 'bg-slate-50 border-gray-300 text-[#8E6D3F]'
+                  }`}
                   required
                 />
               </div>
@@ -830,8 +898,12 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
                 disabled={isSubmitting || !isOtpSent || otpCode.length < 6}
                 className={`w-full py-2.5 text-xs uppercase tracking-widest font-bold rounded-none transition-all flex items-center justify-center gap-2 ${
                   isOtpSent && otpCode.length === 6
-                    ? 'bg-[#C5A880] hover:bg-white text-[#0D1117] shadow-lg'
-                    : 'bg-gray-800 text-gray-500 cursor-not-allowed border border-gray-700'
+                    ? isDark
+                      ? 'bg-[#C5A880] hover:bg-white text-[#0D1117] shadow-lg'
+                      : 'bg-[#C5A880] hover:bg-[#0D1117] text-[#0D1117] hover:text-white shadow-lg'
+                    : isDark
+                    ? 'bg-gray-800 text-gray-500 cursor-not-allowed border border-gray-700'
+                    : 'bg-gray-200 text-gray-400 cursor-not-allowed border border-gray-300'
                 }`}
               >
                 {isSubmitting ? (
@@ -866,19 +938,21 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
             />
 
             {/* Mode Indicator: Sinh Trắc Học Trực Tiếp Qua Camera (Bảo Mật Cao) */}
-            <div className="p-2.5 bg-[#121820] border border-[#222B35] rounded-none text-xs flex items-center justify-between select-none">
-              <div className="flex items-center gap-2 text-[#C5A880] font-semibold text-[11px]">
+            <div className={`p-2.5 border rounded-none text-xs flex items-center justify-between select-none ${
+              isDark ? 'bg-[#121820] border-[#222B35]' : 'bg-slate-50 border-gray-200'
+            }`}>
+              <div className={`flex items-center gap-2 font-semibold text-[11px] ${isDark ? 'text-[#C5A880]' : 'text-[#8E6D3F]'}`}>
                 {deviceType === 'MOBILE' ? <Smartphone className="w-3.5 h-3.5 text-[#C5A880]" /> : <Camera className="w-3.5 h-3.5 text-[#C5A880]" />}
                 <span>{t('Xác Thực Sinh Trắc Học Trực Tiếp')}</span>
               </div>
-              <div className="flex items-center gap-1.5 text-[10px] font-mono text-emerald-400">
-                <span className={`w-2 h-2 rounded-none ${isCameraActive ? 'bg-emerald-400 animate-pulse' : 'bg-amber-400'}`} />
+              <div className={`flex items-center gap-1.5 text-[10px] font-mono ${isDark ? 'text-emerald-400' : 'text-emerald-700'}`}>
+                <span className={`w-2 h-2 rounded-none ${isCameraActive ? 'bg-emerald-500 animate-pulse' : 'bg-amber-500'}`} />
                 <span>{isCameraActive ? t('Camera Sẵn Sàng') : t('Đang Kết Nối')}</span>
               </div>
             </div>
 
             {/* Central Biometric Viewport - Always Keeps Video Mounted to Avoid Black Screen */}
-            <div className={`relative w-full h-64 sm:h-72 bg-[#06090E] border rounded-none overflow-hidden transition-all duration-300 flex items-center justify-center ${
+            <div data-keep-dark="true" className={`relative w-full h-64 sm:h-72 bg-[#06090E] border rounded-none overflow-hidden transition-all duration-300 flex items-center justify-center ${
               faceScanStatus === 'SUCCESS'
                 ? 'border-emerald-500/80 shadow-[0_0_25px_rgba(16,185,129,0.35)]'
                 : faceScanStatus === 'FAILED'
@@ -1075,26 +1149,42 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
 
             {/* Success Info Card */}
             {faceScanStatus === 'SUCCESS' && matchedFaceResult && (
-              <div className="p-3 bg-emerald-950/40 border border-emerald-500/40 rounded-none flex items-center justify-between text-xs animate-fadeIn shadow-lg">
+              <div className={`p-3 border rounded-none flex items-center justify-between text-xs animate-fadeIn shadow-lg ${
+                isDark
+                  ? 'bg-emerald-950/40 border-emerald-500/40'
+                  : 'bg-emerald-50 border-emerald-300'
+              }`}>
                 <div className="flex items-center gap-2.5">
-                  <div className="w-8 h-8 rounded-none bg-emerald-500/20 border border-emerald-400/50 flex items-center justify-center text-emerald-400">
+                  <div className={`w-8 h-8 rounded-none border flex items-center justify-center ${
+                    isDark
+                      ? 'bg-emerald-500/20 border-emerald-400/50 text-emerald-400'
+                      : 'bg-emerald-100 border-emerald-400 text-emerald-700'
+                  }`}>
                     <CheckCircle2 className="w-4 h-4" />
                   </div>
                   <div>
-                    <div className="font-bold text-white text-[13px]">
+                    <div className={`font-bold text-[13px] ${isDark ? 'text-white' : 'text-gray-900'}`}>
                       {matchedFaceResult.name}
                     </div>
-                    <div className="text-[11px] text-gray-400 flex items-center gap-1.5 flex-wrap">
-                      <span>{t('Căn hộ')}: <span className="text-emerald-300 font-mono font-semibold">{matchedFaceResult.apt}</span></span>
+                    <div className={`text-[11px] flex items-center gap-1.5 flex-wrap ${isDark ? 'text-gray-400' : 'text-gray-600'}`}>
+                      <span>{t('Căn hộ')}: <span className={`font-mono font-semibold ${isDark ? 'text-emerald-300' : 'text-emerald-700'}`}>{matchedFaceResult.apt}</span></span>
                       {matchedFaceResult.bestAngle && (
-                        <span className="text-[10px] px-1.5 py-0.5 bg-[#C5A880]/20 text-[#D8BC95] border border-[#C5A880]/30 font-medium">
+                        <span className={`text-[10px] px-1.5 py-0.5 border font-medium ${
+                          isDark
+                            ? 'bg-[#C5A880]/20 text-[#D8BC95] border-[#C5A880]/30'
+                            : 'bg-[#FBF8F3] text-[#8E6D3F] border-[#C5A880]/50'
+                        }`}>
                           {t('Mẫu')}: {matchedFaceResult.bestAngle}
                         </span>
                       )}
                     </div>
                   </div>
                 </div>
-                <div className="px-2 py-0.5 bg-emerald-500/20 text-emerald-400 border border-emerald-500/30 rounded-none text-[10px] font-mono font-bold">
+                <div className={`px-2 py-0.5 border rounded-none text-[10px] font-mono font-bold ${
+                  isDark
+                    ? 'bg-emerald-500/20 text-emerald-400 border-emerald-500/30'
+                    : 'bg-emerald-100 text-emerald-800 border-emerald-400'
+                }`}>
                   {matchedFaceResult.score}% {t('KHỚP')}
                 </div>
               </div>
@@ -1113,7 +1203,9 @@ export default function LoginModal({ isOpen, onClose, defaultAccount = '' }: Log
               disabled={faceScanStatus === 'SCANNING' || faceScanStatus === 'LIVENESS' || faceScanStatus === 'MATCHING'}
               className={`w-full py-3 text-xs uppercase tracking-widest font-bold transition-all flex items-center justify-center gap-2 rounded-none shadow-lg ${
                 faceScanStatus === 'IDLE' || faceScanStatus === 'FAILED'
-                  ? 'bg-[#C5A880] hover:bg-white text-[#0D1117] active:scale-[0.99]'
+                  ? isDark
+                    ? 'bg-[#C5A880] hover:bg-white text-[#0D1117] active:scale-[0.99]'
+                    : 'bg-[#C5A880] hover:bg-[#0D1117] text-[#0D1117] hover:text-white active:scale-[0.99]'
                   : 'bg-[#C5A880] text-[#0D1117] opacity-90 cursor-wait'
               }`}
             >

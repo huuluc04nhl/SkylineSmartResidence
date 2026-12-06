@@ -64,7 +64,7 @@ export default function CadFloorplanSvgModel({
   return (
     <div className="relative bg-[#060B12] border border-[#1E293B] rounded-none overflow-hidden select-none shadow-2xl flex flex-col">
       {/* KHUNG VẼ MẶT BẰNG 21 CĂN HỘ SVG */}
-      <div className="relative w-full h-[480px] sm:h-[530px] bg-[#050C16] overflow-hidden flex items-center justify-center">
+      <div data-keep-dark="true" className="relative w-full h-[480px] sm:h-[530px] bg-[#050C16] overflow-hidden flex items-center justify-center">
         {/* Nút thu phóng nổi tinh gọn */}
         <div className="absolute top-2.5 right-2.5 z-10 flex items-center gap-1 bg-[#0A101A]/85 backdrop-blur border border-[#1E293B] p-1 font-mono shadow-md">
           <button

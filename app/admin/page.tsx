@@ -24,10 +24,10 @@ export default function AdminRedirectPage() {
   }, [currentUser, isLoading, router]);
 
   return (
-    <div className="min-h-screen bg-[#070A0E] text-white flex items-center justify-center p-4 font-sans">
+    <div className="min-h-screen bg-[#F6F8FA] text-gray-900 dark:bg-[#070A0E] dark:text-white flex items-center justify-center p-4 font-sans transition-colors duration-300">
       <div className="text-center space-y-3">
         <RefreshCw className="w-8 h-8 text-[#C5A880] animate-spin mx-auto" />
-        <p className="text-xs text-gray-400 font-mono">Đang chuyển tiếp đến trung tâm điều hành...</p>
+        <p className="text-xs text-gray-600 dark:text-gray-400 font-mono">Đang chuyển tiếp đến trung tâm điều hành...</p>
       </div>
     </div>
   );

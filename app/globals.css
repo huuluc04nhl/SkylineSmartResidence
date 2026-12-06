@@ -143,6 +143,251 @@ h1, h2, h3, .font-editorial {
   background: #94A3B8;
 }
 
+html.dark ::-webkit-scrollbar-track {
+  background: #0D1117;
+}
+
+html.dark ::-webkit-scrollbar-thumb {
+  background: #2D3748;
+}
+
+html.dark ::-webkit-scrollbar-thumb:hover {
+  background: #475569;
+}
+
+/* -------------------------------------------------------------------------- */
+/* UNIFIED PORTAL LIGHT MODE THEME LAYER (html.light .portal-theme-scope)     */
+/* Preserves [data-keep-dark="true"] viewports (cards, cameras, 3D/CAD maps)  */
+/* -------------------------------------------------------------------------- */
+html.light .portal-theme-scope [class^="bg-[#0"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([class*="bg-[#005BAA]"]):not([class*="bg-[#004887]"]):not([class*="bg-[#0068FF]"]):not([class*="bg-[#0084FF]"]):not([class*="bg-[#065F46]"]),
+html.light .portal-theme-scope [class*=" bg-[#0"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([class*="bg-[#005BAA]"]):not([class*="bg-[#004887]"]):not([class*="bg-[#0068FF]"]):not([class*="bg-[#0084FF]"]):not([class*="bg-[#065F46]"]) {
+  background-color: #F6F8FA !important;
+}
+
+/* Primary elevated card surfaces in light mode */
+html.light .portal-theme-scope [class^="bg-[#12"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#12"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#13"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#13"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#14"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#14"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#11"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#11"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#0E131B"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#0E131B"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#0E141E"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#0E141E"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#0D1117]"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#0D1117]"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-color: #FFFFFF !important;
+}
+
+/* Recessed inputs, wells, sub-panels & interactive chips in light mode */
+html.light .portal-theme-scope [class^="bg-[#15"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#15"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#16"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#16"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#17"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#17"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#18"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#18"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#1A"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#1A"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#1C"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#1C"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#1E"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#1E"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#1F"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#1F"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="bg-[#2"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" bg-[#2"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .bg-gray-800:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .bg-gray-700:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .bg-slate-800:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .bg-slate-900:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-color: #F1F5F9 !important;
+}
+
+/* Dark gradient stops -> Clean light luxury gradients */
+html.light .portal-theme-scope [class*="from-[#0"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([class*="from-[#005BAA]"]),
+html.light .portal-theme-scope [class*="from-[#1"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*="from-[#2"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  --tw-gradient-from: #FFFFFF var(--tw-gradient-from-position) !important;
+  --tw-gradient-to: rgb(255 255 255 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+html.light .portal-theme-scope [class*="via-[#0"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*="via-[#1"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*="via-[#2"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  --tw-gradient-to: rgb(248 250 252 / 0) var(--tw-gradient-to-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), #F8FAFC var(--tw-gradient-via-position), var(--tw-gradient-to) !important;
+}
+
+html.light .portal-theme-scope [class*="to-[#0"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([class*="to-[#0B0F15]"]),
+html.light .portal-theme-scope [class*="to-[#1"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  --tw-gradient-to: #F1F5F9 var(--tw-gradient-to-position) !important;
+}
+
+html.light .portal-theme-scope [class*="from-amber-950"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  --tw-gradient-from: #FEF3C7 var(--tw-gradient-from-position) !important;
+  --tw-gradient-stops: var(--tw-gradient-from), var(--tw-gradient-to) !important;
+}
+
+/* Soft light status badge pills (replacing dark -950/-900 backgrounds) */
+html.light .portal-theme-scope [class*="bg-emerald-950"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*="bg-emerald-900"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-color: #ECFDF5 !important;
+}
+
+html.light .portal-theme-scope [class*="bg-amber-950"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*="bg-amber-900"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-color: #FFFBEB !important;
+}
+
+html.light .portal-theme-scope [class*="bg-rose-950"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*="bg-red-950"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*="bg-red-900"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-color: #FFF1F2 !important;
+}
+
+html.light .portal-theme-scope [class*="bg-cyan-950"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-color: #ECFEFF !important;
+}
+
+html.light .portal-theme-scope [class*="bg-blue-950"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-color: #EFF6FF !important;
+}
+
+html.light .portal-theme-scope [class*="bg-purple-950"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  background-color: #F5F3FF !important;
+}
+
+/* Dark structural borders -> crisp slate borders */
+html.light .portal-theme-scope [class^="border-[#1"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([class*="border-[#10B981]"]),
+html.light .portal-theme-scope [class*=" border-[#1"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([class*="border-[#10B981]"]),
+html.light .portal-theme-scope [class^="border-[#2"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class*=" border-[#2"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope [class^="border-[#3"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([class*="border-[#3B82F6]"]),
+html.light .portal-theme-scope [class*=" border-[#3"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):not([class*="border-[#3B82F6]"]),
+html.light .portal-theme-scope .border-\[\#0D1117\]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .border-\[\#0A0E14\]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .border-gray-800:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .border-gray-700:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .border-gray-600:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .border-white\/5:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .border-white\/10:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  border-color: #CBD5E1 !important;
+}
+
+/* Light-mode readable typography & dark-bronze gold contrast */
+html.light .portal-theme-scope .text-white:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #0F172A !important;
+}
+
+html.light .portal-theme-scope .text-gray-100:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-gray-200:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #1E293B !important;
+}
+
+html.light .portal-theme-scope .text-gray-300:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-slate-300:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #334155 !important;
+}
+
+html.light .portal-theme-scope .text-gray-400:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-slate-400:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #475569 !important;
+}
+
+html.light .portal-theme-scope .text-gray-500:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #64748B !important;
+}
+
+html.light .portal-theme-scope .text-\[\#C5A880\]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #8E6D3F !important;
+}
+
+html.light .portal-theme-scope .text-emerald-300:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-emerald-400:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #047857 !important;
+}
+
+html.light .portal-theme-scope .text-amber-300:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-amber-400:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #B45309 !important;
+}
+
+html.light .portal-theme-scope .text-rose-300:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-rose-400:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #BE123C !important;
+}
+
+html.light .portal-theme-scope .text-red-300:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-red-400:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #B91C1C !important;
+}
+
+html.light .portal-theme-scope .text-cyan-300:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-cyan-400:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #0E7490 !important;
+}
+
+html.light .portal-theme-scope .text-sky-300:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-sky-400:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-blue-300:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-blue-400:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #1D4ED8 !important;
+}
+
+html.light .portal-theme-scope .text-purple-300:not([data-keep-dark="true"]):not([data-keep-dark="true"] *),
+html.light .portal-theme-scope .text-purple-400:not([data-keep-dark="true"]):not([data-keep-dark="true"] *) {
+  color: #6D28D9 !important;
+}
+
+/* Light mode interactive hover states */
+html.light .portal-theme-scope [class*="hover:bg-[#1"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):hover,
+html.light .portal-theme-scope [class*="hover:bg-[#2"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):hover {
+  background-color: #E2E8F0 !important;
+}
+
+html.light .portal-theme-scope [class*="hover:text-white"]:not([data-keep-dark="true"]):not([data-keep-dark="true"] *):hover {
+  color: #0F172A !important;
+}
+
+html.light .portal-theme-scope [class*="bg-[#C5A880]"]:not([class*="bg-[#C5A880]/"]):not([data-keep-dark="true"] *):hover {
+  background-color: #B39366 !important;
+  color: #0D1117 !important;
+}
+
+/* Preserve crisp white text on solid saturated buttons & dark overlays */
+html.light .portal-theme-scope :is(
+  [class*="bg-emerald-6"], [class*="bg-emerald-7"],
+  [class*="bg-green-6"], [class*="bg-green-7"],
+  [class*="bg-red-6"], [class*="bg-red-7"],
+  [class*="bg-rose-6"], [class*="bg-rose-7"],
+  [class*="bg-blue-6"], [class*="bg-blue-7"], [class*="bg-blue-9"],
+  [class*="bg-amber-6"], [class*="bg-amber-7"],
+  [class*="bg-cyan-6"], [class*="bg-cyan-7"],
+  [class*="bg-sky-5"], [class*="bg-sky-6"],
+  [class*="bg-purple-6"], [class*="bg-indigo-6"],
+  [class*="bg-black"], [class*="bg-[#005BAA]"], [class*="bg-[#A50064]"], [class*="bg-[#065F46]"], [class*="bg-[#10B981]"]
+).text-white,
+html.light .portal-theme-scope :is(
+  [class*="bg-emerald-6"], [class*="bg-emerald-7"],
+  [class*="bg-green-6"], [class*="bg-green-7"],
+  [class*="bg-red-6"], [class*="bg-red-7"],
+  [class*="bg-rose-6"], [class*="bg-rose-7"],
+  [class*="bg-blue-6"], [class*="bg-blue-7"], [class*="bg-blue-9"],
+  [class*="bg-amber-6"], [class*="bg-amber-7"],
+  [class*="bg-cyan-6"], [class*="bg-cyan-7"],
+  [class*="bg-sky-5"], [class*="bg-sky-6"],
+  [class*="bg-purple-6"], [class*="bg-indigo-6"],
+  [class*="bg-black"], [class*="bg-[#005BAA]"], [class*="bg-[#A50064]"], [class*="bg-[#065F46]"], [class*="bg-[#10B981]"]
+) .text-white {
+  color: #FFFFFF !important;
+}
+
 /* Subtle Sonar Radar Animation */
 @keyframes radar-ping {
   0% {

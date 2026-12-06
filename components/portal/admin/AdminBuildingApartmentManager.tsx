@@ -1338,7 +1338,8 @@ export default function AdminBuildingApartmentManager() {
 
                 {/* BẢN VẼ PHỐI CẢNH 3D CHUNG CƯ ISOMETRIC MỞ RỘNG TOÀN DIỆN KHUNG HÌNH (MOBILE TOUCH PINCH & PAN) */}
                 <div 
-                  className="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden touch-none select-none cursor-grab active:cursor-grabbing"
+                  data-keep-dark="true"
+                  className="relative flex-1 w-full h-full flex items-center justify-center overflow-hidden touch-none select-none cursor-grab active:cursor-grabbing bg-[#05080E]"
                   onTouchStart={handle3dTouchStart}
                   onTouchMove={handle3dTouchMove}
                   onTouchEnd={handle3dTouchEnd}
@@ -2500,7 +2501,7 @@ export default function AdminBuildingApartmentManager() {
                   </div>
 
                   {/* SƠ ĐỒ MẶT BẰNG KIẾN TRÚC TẦNG SẢNH CAD SVG */}
-                  <div className="border border-[#1E293B] bg-[#05080E] p-2 relative overflow-hidden">
+                  <div data-keep-dark="true" className="border border-[#1E293B] bg-[#05080E] p-2 relative overflow-hidden">
                     <svg viewBox="0 0 800 420" className="w-full h-auto select-none font-mono">
                       <defs>
                         <pattern id="lobbyCadGrid" width="20" height="20" patternUnits="userSpaceOnUse">
@@ -3636,7 +3637,7 @@ export default function AdminBuildingApartmentManager() {
               </div>
 
               <div className="flex-1 overflow-hidden grid grid-cols-1 lg:grid-cols-12">
-                <div className="lg:col-span-8 p-3 sm:p-5 bg-[#05080E] flex flex-col items-center justify-center overflow-auto border-r border-[#1E293B]">
+                <div data-keep-dark="true" className="lg:col-span-8 p-3 sm:p-5 bg-[#05080E] flex flex-col items-center justify-center overflow-auto border-r border-[#1E293B]">
                   {floorPlanViewMode === 'CAD_VECTOR' ? (
                     <div className="w-full max-w-[850px] relative">
                       <svg viewBox="0 0 980 580" className="w-full drop-shadow-2xl">

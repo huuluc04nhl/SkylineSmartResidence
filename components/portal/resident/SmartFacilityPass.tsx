@@ -677,7 +677,7 @@ export default function SmartFacilityPass({ currentUser, onNavigateModule }: Sma
                   className="bg-[#121820] border border-[#222B35] hover:border-[#C5A880]/60 transition-all rounded-none overflow-hidden flex flex-col justify-between group shadow-lg"
                 >
                   {/* Image & Badges */}
-                  <div className="relative h-44 overflow-hidden">
+                  <div data-keep-dark="true" className="relative h-44 overflow-hidden">
                     <img
                       src={fac.image}
                       alt={fac.name}

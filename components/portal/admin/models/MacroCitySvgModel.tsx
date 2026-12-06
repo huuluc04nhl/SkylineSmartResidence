@@ -208,7 +208,7 @@ export default function MacroCitySvgModel({
       )}
 
       {/* VÙNG HIỂN THỊ ẢNH QUY HOẠCH CHIẾM TRỌN KHÔNG GIAN */}
-      <div className="relative w-full flex-1 min-h-[380px] sm:min-h-[460px] bg-[#070B12] overflow-hidden flex items-center justify-center p-2">
+      <div data-keep-dark="true" className="relative w-full flex-1 min-h-[380px] sm:min-h-[460px] bg-[#070B12] overflow-hidden flex items-center justify-center p-2">
         <div 
           className="relative w-full h-full flex items-center justify-center transition-transform duration-200"
           style={{ transform: `scale(${zoomLevel})` }}

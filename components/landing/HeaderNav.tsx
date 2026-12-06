@@ -2,8 +2,9 @@
 
 import React, { useState } from 'react';
 import Link from 'next/link';
-import { KeyRound, X, LogOut, LayoutDashboard, UserCheck, Sun, Moon } from 'lucide-react';
+import { KeyRound, X, LogOut, LayoutDashboard, UserCheck } from 'lucide-react';
 import SkylineLogo from '@/components/shared/SkylineLogo';
+import ThemeToggle from '@/components/shared/ThemeToggle';
 import { useAuth } from '@/lib/authContext';
 import { useTheme } from '@/lib/themeContext';
 import { useLanguage } from '@/lib/languageContext';
@@ -15,7 +16,7 @@ interface HeaderNavProps {
 export default function HeaderNav({ onOpenLogin }: HeaderNavProps) {
   const [mobileMenuOpen, setMobileMenuOpen] = useState(false);
   const { currentUser, isAuthenticated, logout } = useAuth();
-  const { theme, toggleTheme } = useTheme();
+  const { theme } = useTheme();
   const { t } = useLanguage();
 
   const isDark = theme === 'dark';
@@ -44,41 +45,7 @@ export default function HeaderNav({ onOpenLogin }: HeaderNavProps) {
 
         {/* Action Controls & Authentication */}
         <div className="hidden lg:flex items-center gap-3 shrink-0">
-          {/* CÔNG TẮC BẬT SÁNG / TỐI (TOGGLE SWITCH - KHÔNG BORDER-RADIUS) */}
-          <button
-            onClick={toggleTheme}
-            type="button"
-            role="switch"
-            aria-checked={!isDark}
-            aria-label={isDark ? 'Bật Chế độ Sáng' : 'Bật Chế độ Tối'}
-            className={`relative inline-flex items-center h-8 w-[62px] border cursor-pointer select-none transition-colors duration-200 rounded-none shrink-0 ${
-              isDark
-                ? 'bg-[#121820] border-[#C5A880]/60'
-                : 'bg-slate-200 border-gray-400'
-            }`}
-            title={isDark ? 'Bật Chế độ Sáng' : 'Bật Chế độ Tối'}
-          >
-            {/* 2 Icon cố định bên trong track */}
-            <span className="w-full flex items-center justify-between px-2 pointer-events-none">
-              <Sun className={`w-3.5 h-3.5 ${isDark ? 'text-gray-500' : 'text-amber-500'}`} />
-              <Moon className={`w-3.5 h-3.5 ${isDark ? 'text-[#C5A880]' : 'text-slate-400'}`} />
-            </span>
-
-            {/* Khối trượt sắc nét (Thumb) - KHÔNG BORDER-RADIUS */}
-            <span
-              className={`absolute top-[2px] bottom-[2px] w-[28px] flex items-center justify-center transition-all duration-300 ease-in-out rounded-none shadow-sm ${
-                isDark
-                  ? 'left-[32px] bg-[#C5A880] text-[#0D1117]'
-                  : 'left-[2px] bg-white text-amber-600 border border-gray-300'
-              }`}
-            >
-              {isDark ? (
-                <Moon className="w-3.5 h-3.5 fill-current" />
-              ) : (
-                <Sun className="w-3.5 h-3.5 fill-amber-500 text-amber-500" />
-              )}
-            </span>
-          </button>
+          <ThemeToggle size="md" />
 
           {isAuthenticated && currentUser ? (
             <div className={`flex items-center gap-3 p-1.5 pl-3 border rounded-none shrink-0 whitespace-nowrap ${
@@ -122,38 +89,7 @@ export default function HeaderNav({ onOpenLogin }: HeaderNavProps) {
 
         {/* Mobile controls: Theme toggle switch + menu trigger */}
         <div className="flex items-center gap-2 lg:hidden">
-          {/* Mobile Theme Toggle Switch (Không border-radius) */}
-          <button
-            onClick={toggleTheme}
-            type="button"
-            role="switch"
-            aria-checked={!isDark}
-            aria-label={isDark ? t('nav.theme_light', 'Bật Chế độ Sáng') : t('nav.theme_dark', 'Bật Chế độ Tối')}
-            className={`relative inline-flex items-center h-7 w-[52px] border cursor-pointer select-none transition-colors duration-200 rounded-none shrink-0 ${
-              isDark
-                ? 'bg-[#121820] border-[#C5A880]/60'
-                : 'bg-slate-200 border-gray-400'
-            }`}
-            title={isDark ? t('nav.theme_light', 'Bật Chế độ Sáng') : t('nav.theme_dark', 'Bật Chế độ Tối')}
-          >
-            <span className="w-full flex items-center justify-between px-1.5 pointer-events-none">
-              <Sun className={`w-3 h-3 ${isDark ? 'text-gray-500' : 'text-amber-500'}`} />
-              <Moon className={`w-3 h-3 ${isDark ? 'text-[#C5A880]' : 'text-slate-400'}`} />
-            </span>
-            <span
-              className={`absolute top-[2px] bottom-[2px] w-[24px] flex items-center justify-center transition-all duration-300 ease-in-out rounded-none ${
-                isDark
-                  ? 'left-[26px] bg-[#C5A880] text-[#0D1117]'
-                  : 'left-[2px] bg-white text-amber-600 border border-gray-300'
-              }`}
-            >
-              {isDark ? (
-                <Moon className="w-2.5 h-2.5 fill-current" />
-              ) : (
-                <Sun className="w-2.5 h-2.5 fill-amber-500 text-amber-500" />
-              )}
-            </span>
-          </button>
+          <ThemeToggle size="sm" />
 
           <button
             onClick={() => setMobileMenuOpen(!mobileMenuOpen)}

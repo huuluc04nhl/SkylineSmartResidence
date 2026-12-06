@@ -307,7 +307,7 @@ export default function ResidentServices({ currentUser, onNavigateModule }: Resi
               >
                 <div>
                   {/* Service Header Image & Badges */}
-                  <div className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#0A0E14]">
+                  <div data-keep-dark="true" className="relative h-48 sm:h-52 w-full overflow-hidden bg-[#0A0E14]">
                     <img 
                       src={service.imageUrl} 
                       alt={service.name}

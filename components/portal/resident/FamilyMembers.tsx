@@ -1507,7 +1507,7 @@ export default function FamilyMembers({ currentUser }: FamilyMembersProps) {
                     </div>
 
                     {/* Camera or Image Preview */}
-                    <div className="relative w-full h-44 bg-[#0D1117] rounded-none border border-gray-700 overflow-hidden flex items-center justify-center group shadow-inner">
+                    <div data-keep-dark="true" className="relative w-full h-44 bg-[#0D1117] rounded-none border border-gray-700 overflow-hidden flex items-center justify-center group shadow-inner">
                       {isCameraActive ? (
                         <video
                           ref={videoRef}

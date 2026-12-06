@@ -77,7 +77,7 @@ export default function ResidentSmartCard({
   return (
     <div className={`space-y-4 ${className}`}>
       {/* 3D Perspective Card Container - Exact Physical Card Aspect Ratio 85.6mm x 54mm */}
-      <div className="relative mx-auto max-w-sm sm:max-w-md w-full aspect-[85.6/54] [perspective:1000px] select-none group">
+      <div data-keep-dark="true" className="relative mx-auto max-w-sm sm:max-w-md w-full aspect-[85.6/54] [perspective:1000px] select-none group">
         <div
           onClick={() => setIsFlipped(!isFlipped)}
           className={`relative w-full h-full duration-700 [transform-style:preserve-3d] cursor-pointer transition-transform ${

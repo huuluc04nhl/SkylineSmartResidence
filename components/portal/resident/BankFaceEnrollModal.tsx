@@ -607,7 +607,7 @@ export default function BankFaceEnrollModal({
             {/* --------------------------------------------------------- */}
             {/* BANKING OVAL BIOMETRIC SCANNING FRAME                    */}
             {/* --------------------------------------------------------- */}
-            <div className="relative w-72 h-80 sm:w-80 sm:h-96 bg-black border-2 border-[#2D3748] flex items-center justify-center overflow-hidden shadow-2xl">
+            <div data-keep-dark="true" className="relative w-72 h-80 sm:w-80 sm:h-96 bg-black border-2 border-[#2D3748] flex items-center justify-center overflow-hidden shadow-2xl">
 
               {/* Live Webcam Video - Always rendered in DOM to prevent videoRef being null */}
               <video

@@ -19,20 +19,27 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
 
   useEffect(() => {
     setIsMounted(true);
-    try {
-      const saved = localStorage.getItem('skyline_theme') as Theme | null;
-      if (saved === 'light' || saved === 'dark') {
-        setThemeState(saved);
-        applyTheme(saved);
-      } else {
-        // Mặc định giao diện Tối (Dark Luxury)
+    const syncFromStorage = () => {
+      try {
+        const saved = localStorage.getItem('skyline_theme') as Theme | null;
+        const resolved: Theme = saved === 'light' || saved === 'dark' ? saved : 'dark';
+        setThemeState(resolved);
+        applyTheme(resolved);
+      } catch {
         setThemeState('dark');
         applyTheme('dark');
       }
-    } catch {
-      setThemeState('dark');
-      applyTheme('dark');
-    }
+    };
+
+    syncFromStorage();
+
+    const handleStorage = (e: StorageEvent) => {
+      if (e.key === 'skyline_theme') {
+        syncFromStorage();
+      }
+    };
+    window.addEventListener('storage', handleStorage);
+    return () => window.removeEventListener('storage', handleStorage);
   }, []);
 
   const applyTheme = (t: Theme) => {
@@ -45,6 +52,7 @@ export function ThemeProvider({ children }: { children: React.ReactNode }) {
         root.classList.remove('dark');
         root.classList.add('light');
       }
+      root.style.colorScheme = t;
     }
   };
 

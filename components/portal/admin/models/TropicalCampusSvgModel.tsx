@@ -223,7 +223,7 @@ export default function TropicalCampusSvgModel({
       {/* ========================================================================= */}
       {/* KHUNG HIỂN THỊ ẢNH MẶT BẰNG CHIẾM TRỌN KHÔNG GIAN                          */}
       {/* ========================================================================= */}
-      <div className="relative w-full flex-1 min-h-[380px] sm:min-h-[460px] bg-[#070A0F] overflow-hidden flex items-center justify-center p-1 sm:p-2">
+      <div data-keep-dark="true" className="relative w-full flex-1 min-h-[380px] sm:min-h-[460px] bg-[#070A0F] overflow-hidden flex items-center justify-center p-1 sm:p-2">
         
         {/* Container thu phóng & di chuyển mượt mà */}
         <div 

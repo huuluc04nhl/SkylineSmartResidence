@@ -117,7 +117,7 @@ export default function SurroundingRadarSvgModel({
       )}
 
       {/* VÙNG CANVAS HIỂN THỊ ẢNH BẢN ĐỒ TIỆN ÍCH THỰC TẾ CHIẾM TRỌN KHÔNG GIAN */}
-      <div className="relative w-full flex-1 min-h-[380px] sm:min-h-[460px] bg-[#05080E] overflow-hidden flex items-center justify-center p-2">
+      <div data-keep-dark="true" className="relative w-full flex-1 min-h-[380px] sm:min-h-[460px] bg-[#05080E] overflow-hidden flex items-center justify-center p-2">
         <div 
           className="relative w-full h-full flex items-center justify-center transition-transform duration-200"
           style={{ transform: `scale(${zoomLevel})` }}

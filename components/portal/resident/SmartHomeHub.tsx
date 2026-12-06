@@ -856,7 +856,7 @@ export default function SmartHomeHub({ currentUser }: SmartHomeHubProps) {
                 </div>
 
                 {/* Viewport Camera Góc Rộng Giả Lập */}
-                <div className="relative aspect-video bg-gradient-to-br from-[#121A24] via-[#0E151E] to-[#0A0E14] border border-[#2A374A] flex flex-col items-center justify-center overflow-hidden">
+                <div data-keep-dark="true" className="relative aspect-video bg-gradient-to-br from-[#121A24] via-[#0E151E] to-[#0A0E14] border border-[#2A374A] flex flex-col items-center justify-center overflow-hidden">
                   <div className="absolute top-2.5 left-2.5 px-2 py-0.5 bg-black/70 text-[9px] font-mono text-emerald-400 border border-emerald-500/40">
                     LIVE • SẢNH TẦNG 30 CHUNG CƯ BS-07
                   </div>

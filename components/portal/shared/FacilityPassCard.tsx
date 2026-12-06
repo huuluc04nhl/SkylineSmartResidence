@@ -25,7 +25,7 @@ export default function FacilityPassCard({
 }: FacilityPassCardProps) {
   if (cancelled) {
     return (
-      <div className="mt-2.5 p-3.5 bg-gradient-to-br from-[#1E1719] via-[#161215] to-[#0D0A0C] border border-rose-500/40 rounded-none shadow-xl text-xs space-y-2.5 animate-fadeIn">
+      <div data-keep-dark="true" className="mt-2.5 p-3.5 bg-gradient-to-br from-[#1E1719] via-[#161215] to-[#0D0A0C] border border-rose-500/40 rounded-none shadow-xl text-xs space-y-2.5 animate-fadeIn">
         <div className="flex items-center justify-between border-b border-rose-500/20 pb-2">
           <div className="flex items-center gap-2">
             <XCircle className="w-4 h-4 text-rose-400" />
@@ -57,7 +57,7 @@ export default function FacilityPassCard({
   if (!booking) return null;
 
   return (
-    <div className="mt-2.5 p-3.5 bg-gradient-to-br from-[#1C2533] via-[#141B24] to-[#0A0E14] border border-[#C5A880]/60 rounded-none shadow-2xl text-xs space-y-3 relative overflow-hidden animate-fadeIn">
+    <div data-keep-dark="true" className="mt-2.5 p-3.5 bg-gradient-to-br from-[#1C2533] via-[#141B24] to-[#0A0E14] border border-[#C5A880]/60 rounded-none shadow-2xl text-xs space-y-3 relative overflow-hidden animate-fadeIn">
       {/* Luxury ambient gold accent */}
       <div className="absolute top-0 right-0 w-28 h-28 bg-[#C5A880]/10 blur-2xl pointer-events-none" />
 

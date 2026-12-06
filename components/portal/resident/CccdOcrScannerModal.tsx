@@ -424,7 +424,7 @@ export default function CccdOcrScannerModal({
           </div>
 
           {/* 3D Perspective Flip Box - Exact Physical Card Aspect Ratio 85.6mm x 54mm */}
-          <div className="relative w-full max-w-sm sm:max-w-md mx-auto aspect-[85.6/54] [perspective:1400px]">
+          <div data-keep-dark="true" className="relative w-full max-w-sm sm:max-w-md mx-auto aspect-[85.6/54] [perspective:1400px]">
             <div
               className={`w-full h-full relative transition-transform duration-700 [transform-style:preserve-3d] ${
                 isFlipped ? '[transform:rotateY(180deg)]' : '[transform:rotateY(0deg)]'
